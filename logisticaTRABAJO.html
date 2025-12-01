@@ -5,237 +5,384 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>INTI Sparkling Golden Berry | Exportación Premium</title>
     <style>
-        /* Estilos Generales basados en la identidad visual del documento */
+        /* Estilos Corporativos basados en la identidad del documento */
         :root {
-            --primary-gold: #D4AF37; /* Dorado por el Golden Berry */
-            --dark-blue: #0A192F; /* Azul oscuro elegante */
-            --text-grey: #333;
-            --light-bg: #f4f4f4;
+            --gold: #D4AF37; /* Dorado por el Golden Berry */
+            --blue: #0A192F; /* Azul oscuro corporativo */
+            --white: #ffffff;
+            --grey: #f4f4f4;
+            --text: #333;
         }
-        
+
         body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 0;
-            color: var(--text-grey);
+            color: var(--text);
             line-height: 1.6;
         }
 
-        /* Encabezado */
-        header {
-            background-color: var(--dark-blue);
-            color: white;
-            padding: 20px 0;
-            text-align: center;
+        /* Navegación */
+        nav {
+            background-color: var(--blue);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
-
-        header h1 {
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            padding: 0;
             margin: 0;
-            font-size: 2.5rem;
-            color: var(--primary-gold);
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            font-size: 0.9rem;
         }
 
-        header p {
-            font-size: 1.2rem;
-            font-weight: 300;
-        }
-
-        /* Hero Section (Portada) */
-        .hero {
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://source.unsplash.com/1600x900/?beverage,goldenberry');
+        /* Hero Section */
+        header {
+            background: linear-gradient(rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.8)), url('https://source.unsplash.com/1600x900/?fruit,drink');
             background-size: cover;
             background-position: center;
-            height: 60vh;
+            height: 80vh;
             display: flex;
-            align-items: center;
+            flex-direction: column;
             justify-content: center;
+            align-items: center;
             text-align: center;
-            color: white;
+            color: var(--white);
             padding: 20px;
         }
 
-        .hero h2 {
-            font-size: 3rem;
-            margin-bottom: 20px;
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
         }
 
-        .btn {
-            background-color: var(--primary-gold);
-            color: var(--dark-blue);
+        header h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background-color: var(--gold);
+            color: var(--blue);
             padding: 15px 30px;
             text-decoration: none;
             font-weight: bold;
             border-radius: 5px;
-            transition: background 0.3s;
+            text-transform: uppercase;
+            transition: 0.3s;
         }
 
-        .btn:hover {
-            background-color: #b39028;
+        .cta-button:hover {
+            background-color: #fff;
         }
 
-        /* Secciones de Contenido */
-        .container {
-            max-width: 1100px;
+        /* Secciones Generales */
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 40px 20px;
         }
 
-        .grid {
+        h2.section-title {
+            text-align: center;
+            color: var(--blue);
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--gold);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .grid-3 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
         }
 
-        .card {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            text-align: center;
+        /* Quiénes Somos */
+        .about-text {
+            font-size: 1.1rem;
+            text-align: justify;
         }
 
-        .card h3 {
-            color: var(--dark-blue);
-            border-bottom: 2px solid var(--primary-gold);
-            display: inline-block;
-            padding-bottom: 10px;
+        /* Producto */
+        .product-card {
+            background: var(--grey);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
 
-        /* Sección Logística (Importante para Exportación) */
-        .logistics {
-            background-color: var(--light-bg);
-            padding: 50px 0;
-        }
-
-        table {
+        .specs-table {
             width: 100%;
             border-collapse: collapse;
             margin-top: 20px;
-            background: white;
         }
 
-        th, td {
-            padding: 12px;
-            border: 1px solid #ddd;
+        .specs-table th, .specs-table td {
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
             text-align: left;
         }
 
-        th {
-            background-color: var(--dark-blue);
-            color: white;
+        .specs-table th {
+            color: var(--blue);
+        }
+
+        /* Procesos */
+        .process-step {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+        }
+
+        .process-step h3 {
+            color: var(--blue);
+        }
+
+        /* Logística y Exportación */
+        .logistics-details {
+            background-color: var(--blue);
+            color: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+        }
+
+        .logistics-details h3 {
+            color: var(--gold);
+        }
+
+        /* Aspiraciones */
+        .aspirations {
+            background-color: var(--grey);
+            text-align: center;
+        }
+
+        .value-prop {
+            margin-top: 20px;
+        }
+
+        .value-prop h3 {
+            color: var(--blue);
         }
 
         /* Contacto */
-        .contact {
-            background-color: var(--dark-blue);
-            color: white;
-            text-align: center;
-            padding: 50px 20px;
-        }
-
-        .contact a {
-            color: var(--primary-gold);
-            font-size: 1.2rem;
-            text-decoration: none;
-        }
-
         footer {
+            background-color: var(--blue);
+            color: var(--white);
             text-align: center;
-            padding: 20px;
-            background: #050d1a;
-            color: #888;
-            font-size: 0.9rem;
+            padding: 40px 20px;
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 2.5rem;
+            }
         }
     </style>
 </head>
 <body>
 
+    <nav>
+        <ul>
+            <li><a href="#nosotros">Empresa</a></li>
+            <li><a href="#producto">Producto</a></li>
+            <li><a href="#procesos">Procesos</a></li>
+            <li><a href="#logistica">Logística</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
     <header>
         <h1>INTI</h1>
-        <p>Sparkling Golden Berry | El Sabor del Sol Andino</p>
+        <h2>Sparkling Golden Berry</h2>
+        <p style="font-size: 1.2rem; font-style: italic; margin-bottom: 20px;">"El Sabor del Sol Andino en Cada Burbuja"</p>
+        <a href="#contacto" class="cta-button">Solicitar Cotización Internacional</a>
     </header>
 
-    <section class="hero">
-        <div>
-            <h2>Innovación y Tradición desde Perú</h2>
-            <p>Bebida carbonatada premium funcional con Vitamina C y Antioxidantes.</p>
-            <br>
-            <a href="#contacto" class="btn">Solicitar Cotización Internacional</a>
+    <section id="nosotros">
+        <div style="text-align: center;">
+            <h2 class="section-title">Nuestra Esencia y Aspiraciones</h2>
+        </div>
+        <div class="grid-2">
+            <div class="about-text">
+                <h3>Identidad Andina</h3>
+                <p><strong>INTI Sparkling Golden Berry</strong> irrumpe en el mercado global capturando la esencia del Aguaymanto (<em>Physalis peruviana L.</em>), un superalimento originario de los Andes peruanos. Nos definimos por ofrecer una experiencia premium que combina tradición milenaria con innovación funcional.</p>
+                
+                <h3>Nuestra Misión y Visión</h3>
+                <p>Aspiramos a posicionarnos en el mercado europeo, específicamente en los <strong>Países Bajos</strong>, como la alternativa sofisticada y saludable a las sodas tradicionales. Buscamos satisfacer la demanda de consumidores conscientes que valoran los ingredientes naturales, la sostenibilidad y los sabores exóticos.</p>
+            </div>
+            <div class="aspirations">
+                <div class="value-prop">
+                    <h3>Salud y Bienestar</h3>
+                    <p>Alto contenido de Vitamina C y antioxidantes para reforzar el sistema inmunológico.</p>
+                </div>
+                <div class="value-prop">
+                    <h3>Origen y Autenticidad</h3>
+                    <p>Herencia cultural andina llevada a una botella premium.</p>
+                </div>
+                <div class="value-prop">
+                    <h3>Sostenibilidad</h3>
+                    <p>Uso de envases PET con material reciclado y prácticas responsables.</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <div class="container">
-        <div class="grid">
-            <div class="card">
-                <h3>Superfood Andino</h3>
-                <p>Elaborada con <strong>Aguaymanto (Physalis peruviana)</strong>, nuestra bebida ofrece un perfil de sabor exótico y agridulce único en el mercado europeo.</p>
-            </div>
-            <div class="card">
-                <h3>Beneficios Funcionales</h3>
-                <p>Alto contenido de Vitamina C para reforzar el sistema inmunológico y antioxidantes naturales. Baja en calorías y sin azúcares añadidos.</p>
-            </div>
-            <div class="card">
-                <h3>Calidad de Exportación</h3>
-                <p>Cumplimos con normativas DIGESA y certificaciones fitosanitarias de SENASA. Producto listo para ingresar a la Unión Europea.</p>
-            </div>
+    <section id="producto">
+        <div style="text-align: center;">
+            <h2 class="section-title">Ficha Técnica del Producto</h2>
+            <p>Diseñado para el mercado internacional bajo la partida arancelaria <strong>2202.10.00.00</strong>.</p>
         </div>
-    </div>
-
-    <section class="logistics">
-        <div class="container">
-            <h2 style="text-align: center; color: var(--dark-blue);">Información Logística para Importadores</h2>
-            <p style="text-align: center;">Optimizada para transporte marítimo hacia Rotterdam y Amberes.</p>
-            
-            <table>
-                <tr>
-                    <th>Especificación</th>
-                    <th>Detalle</th>
-                </tr>
-                <tr>
-                    <td>Producto</td>
-                    <td>INTI Sparkling Golden Berry (Bebida Carbonatada)</td>
-                </tr>
-                <tr>
-                    <td>Presentación (Envase Primario)</td>
-                    <td>Botella PET Ámbar de 550 ml (Protección UV)</td>
-                </tr>
-                <tr>
-                    <td>Empaque Secundario</td>
-                    <td>Caja Corrugada de 12 unidades (RSC Doble Pared)</td>
-                </tr>
-                <tr>
-                    <td>Paletización</td>
-                    <td>Euro-pallet (1200 x 800 mm) Norma ISPM-15</td>
-                </tr>
-                <tr>
-                    <td>Unidades por Pallet</td>
-                    <td>768 botellas (64 cajas)</td>
-                </tr>
-                <tr>
-                    <td>Partida Arancelaria (HS Code)</td>
-                    <td>2202.10.00.00</td>
-                </tr>
-                <tr>
-                    <td>Origen</td>
-                    <td>Lima / Arequipa, Perú</td>
-                </tr>
-            </table>
+        
+        <div class="grid-2">
+            <div class="product-card">
+                <h3>Especificaciones Técnicas</h3>
+                <table class="specs-table">
+                    <tr>
+                        <th>Ingrediente Principal</th>
+                        <td>Pulpa de Aguaymanto (7.3%)</td>
+                    </tr>
+                    <tr>
+                        <th>Agua Tratada</th>
+                        <td>91.04% (Base purificada)</td>
+                    </tr>
+                    <tr>
+                        <th>Perfil Sensorial</th>
+                        <td>Agridulce, exótico, notas cítricas y efervescencia fina.</td>
+                    </tr>
+                    <tr>
+                        <th>Color</th>
+                        <td>Dorado brillante / Ámbar claro.</td>
+                    </tr>
+                    <tr>
+                        <th>Beneficios</th>
+                        <td>Bajo en calorías, Sin azúcares añadidos (Estevia).</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="product-card">
+                <h3>Presentación y Embalaje</h3>
+                <table class="specs-table">
+                    <tr>
+                        <th>Envase Primario</th>
+                        <td>Botella PET 550 ml (Color Ámbar para protección UV).</td>
+                    </tr>
+                    <tr>
+                        <th>Empaque Secundario</th>
+                        <td>Caja de cartón corrugado doble pared (RSC).</td>
+                    </tr>
+                    <tr>
+                        <th>Unidades por Caja</th>
+                        <td>12 botellas.</td>
+                    </tr>
+                    <tr>
+                        <th>Peso por Caja</th>
+                        <td>Aprox. 7.0 kg.</td>
+                    </tr>
+                </table>
+            </div>
         </div>
     </section>
 
-    <section id="contacto" class="contact">
-        <h2>¿Interesado en distribuir INTI?</h2>
-        <p>Estamos listos para negociar bajo términos FOB Callao, CIF Rotterdam o DDP.</p>
-        <br>
-        <p>Email: <a href="mailto:InformesIntisparkling@gmail.com">InformesIntisparkling@gmail.com</a></p>
-        <p>Teléfono / WhatsApp: +51 910 867 077</p>
-        <p>Dirección: Jr. Andahuaylas 900, La Victoria, Lima, Perú</p>
+    <section id="procesos" style="background-color: #f9f9f9;">
+        <div style="text-align: center;">
+            <h2 class="section-title">Nuestros Procesos de Calidad</h2>
+            <p>Garantizamos la excelencia desde la cosecha hasta el embarque.</p>
+        </div>
+        <div class="grid-3">
+            <div class="process-step">
+                <h3>1. Selección y Producción</h3>
+                <p>Uso de pulpa de aguaymanto de alta calidad, mezclado con agua tratada y carbonatación precisa (2.8-3.2 volúmenes de CO2) para lograr la efervescencia perfecta.</p>
+            </div>
+            <div class="process-step">
+                <h3>2. Control y Certificación</h3>
+                <p>Cumplimiento estricto con normativas de DIGESA (Registro Sanitario P295211N) y SENASA (Certificado Fitosanitario) para asegurar la inocuidad.</p>
+            </div>
+            <div class="process-step">
+                <h3>3. Embalaje Exportable</h3>
+                <p>Etiquetado en cumplimiento con normas europeas, uso de cajas resistentes y paletización bajo norma ISPM-15 para el tránsito internacional.</p>
+            </div>
+        </div>
     </section>
 
-    <footer>
-        <p>&copy; 2025 INTI Sparkling Golden Berry. Todos los derechos reservados.</p>
+    <section id="logistica">
+        <div style="text-align: center;">
+            <h2 class="section-title">Capacidad Logística Internacional</h2>
+        </div>
+        <div class="logistics-details">
+            <div class="grid-2">
+                <div>
+                    <h3>Ruta Logística</h3>
+                    <p>Operamos desde el <strong>Puerto del Callao (Perú)</strong> con destino principal a <strong>Rotterdam / Amberes (Países Bajos)</strong>. Nuestra cadena logística está optimizada para tiempos de tránsito marítimo de aproximadamente 28 días, asegurando la integridad del producto.</p>
+                    <br>
+                    <h3>Unitarización</h3>
+                    <ul>
+                        <li><strong>Pallet:</strong> Euro-pallet (1200 x 800 mm).</li>
+                        <li><strong>Carga:</strong> 64 cajas por pallet (768 botellas).</li>
+                        <li><strong>Contenedor:</strong> Consolidación eficiente en contenedores 20' Dry.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Términos Comerciales (Incoterms)</h3>
+                    <p>Ofrecemos flexibilidad para negociar según las necesidades del importador:</p>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;">✅ <strong>FOB (Free on Board):</strong> Entregamos la mercancía a bordo en Callao.</li>
+                        <li style="margin-bottom: 10px;">✅ <strong>CIF (Cost, Insurance & Freight):</strong> Cubrimos flete y seguro hasta puerto de destino.</li>
+                        <li>✅ <strong>DDP (Delivered Duty Paid):</strong> Servicio puerta a puerta, incluyendo trámites e impuestos en destino.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <h2>Contáctanos</h2>
+        <p>Estamos listos para llevar el sabor de los Andes a su mercado.</p>
+        
+        <div class="contact-info" style="margin-top: 30px;">
+            <p><strong>Razón Social:</strong> Golden Berry Beverages S.A.C.</p>
+            <p><strong>RUC:</strong> 10739775511</p>
+            <p><strong>Dirección:</strong> Jr. Andahuaylas 900, La Victoria, Lima, Perú.</p>
+            <p><strong>Teléfono:</strong> +51 910 867 077</p>
+            <p><strong>Email:</strong> <a href="mailto:InformesIntisparkling@gmail.com" style="color: var(--gold);">InformesIntisparkling@gmail.com</a></p>
+        </div>
+        
+        <p style="margin-top: 40px; font-size: 0.8rem; color: #ccc;">&copy; 2025 INTI Sparkling Golden Berry. Todos los derechos reservados.</p>
     </footer>
 
 </body>
